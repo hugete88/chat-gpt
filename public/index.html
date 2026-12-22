@@ -39,9 +39,9 @@ footer{text-align:center;color:#8fb4d8;font-size:.78rem;padding:10px 12px 24px}
   <div class="board-wrap"><h2 class="board-title">TABLERO DE PREMIOS</h2><div class="prize-board">
     <div class="prize-column" id="left"></div><div class="prize-column" id="right"></div>
   </div></div>
-  <div class="game-info"><span class="counter">CAJAS RESTANTES: <strong id="remaining">22</strong>/22</span><span class="counter" id="status">PARTIDA NUEVA</span></div>
-  <section class="case-area"><h2 class="case-heading">Elige una caja</h2><div class="cases" id="cases"></div></section>
-  <div class="message" id="message" aria-live="polite">¡Mucha suerte! Pulsa una de las cajas.</div>
+  <div class="game-info"><span class="counter">PREMIOS DISPONIBLES: <strong id="remaining">22</strong>/22</span><span class="counter" id="status">PARTIDA NUEVA</span></div>
+  <p class="case-heading">PULSA DIRECTAMENTE SOBRE EL IMPORTE PARA RETIRARLO</p>
+  <div class="message" id="message" aria-live="polite">¡Mucha suerte! Pulsa cualquiera de los premios.</div>
   <div class="actions"><button class="action" id="reset">↻ NUEVA PARTIDA</button><button class="action secondary" id="install" hidden>＋ INSTALAR APP</button></div>
 </main>
 <footer>Panel interactivo inspirado en la estética del concurso televisivo. Juego local para practicar.</footer>
@@ -49,12 +49,12 @@ footer{text-align:center;color:#8fb4d8;font-size:.78rem;padding:10px 12px 24px}
 <script>
 const leftValues=['0,10 €','0,50 €','1 €','5 €','10 €','20 €','50 €','100 €','250 €','500 €','750 €'];
 const rightValues=['CAJA NEGRA','2.500 €','5.000 €','7.500 €','10.000 €','12.500 €','15.000 €','25.000 €','50.000 €','75.000 €','100.000 €'];
-const allValues=[...leftValues,...rightValues],left=document.querySelector('#left'),right=document.querySelector('#right'),cases=document.querySelector('#cases'),remaining=document.querySelector('#remaining'),status=document.querySelector('#status'),message=document.querySelector('#message'),modal=document.querySelector('#modal');let mapping=[],opened=0;
+const allValues=[...leftValues,...rightValues],left=document.querySelector('#left'),right=document.querySelector('#right'),cases=document.querySelector('#cases'),remaining=document.querySelector('#remaining'),status=document.querySelector('#status'),message=document.querySelector('#message'),modal=document.querySelector('#modal');let opened=0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function buildBoard(){left.replaceChildren();right.replaceChildren();leftValues.forEach((v,i)=>addPrize(left,v,i,false));rightValues.forEach((v,i)=>addPrize(right,v,i+leftValues.length,true))}
-function addPrize(parent,value,index,isRight){const el=document.createElement('div');el.className='prize'+(isRight?' green':'')+(value==='CAJA NEGRA'?' black':'');el.textContent=value;el.dataset.index=index;parent.append(el)}
-function start(){opened=0;mapping=shuffle([...allValues]);cases.replaceChildren();for(let n=1;n<=22;n++){const b=document.createElement('button');b.type='button';b.className='case';b.textContent=n;b.setAttribute('aria-label','Abrir caja '+n);b.addEventListener('click',()=>openCase(b,n));cases.append(b)}buildBoard();remaining.textContent='22';status.textContent='PARTIDA NUEVA';message.textContent='¡Mucha suerte! Pulsa una de las cajas.';modal.classList.remove('show')}
-function openCase(btn,n){if(btn.classList.contains('gone'))return;btn.classList.add('gone');const value=mapping[n-1],index=allValues.indexOf(value);opened++;remaining.textContent=22-opened;status.textContent=opened===22?'PARTIDA TERMINADA':'CAJA '+n+' ABIERTA';const prize=document.querySelector('.prize[data-index="'+index+'"]');if(prize)prize.classList.add('out');document.querySelector('#modalValue').textContent=value;document.querySelector('#modalText').textContent=value==='CAJA NEGRA'?'¡Ha salido la CAJA NEGRA!':'Este premio queda fuera de juego.';modal.classList.add('show');message.textContent='Caja '+n+' abierta.';if(opened===22)message.textContent='¡Has abierto todas las cajas! Pulsa NUEVA PARTIDA para volver a jugar.'}
+function addPrize(parent,value,index,isRight){const el=document.createElement('button');el.type='button';el.className='prize'+(isRight?' green':'')+(value==='CAJA NEGRA'?' black':'');el.textContent=value;el.dataset.index=index;el.setAttribute('aria-label','Retirar premio '+value);el.addEventListener('click',()=>removePrize(el,value));parent.append(el)}
+function removePrize(el,value){if(el.classList.contains('out'))return;el.classList.add('out');el.disabled=true;opened++;remaining.textContent=22-opened;status.textContent=opened===22?'TABLERO COMPLETO':'PREMIO RETIRADO';message.textContent=value==='CAJA NEGRA'?'¡Has retirado la CAJA NEGRA!':'¡'+value+' eliminado del tablero!';}
+function start(){opened=0;buildBoard();remaining.textContent='22';status.textContent='PARTIDA NUEVA';message.textContent='¡Mucha suerte! Pulsa cualquiera de los premios.';modal.classList.remove('show')}
 document.querySelector('#reset').addEventListener('click',start);document.querySelector('#close').addEventListener('click',()=>modal.classList.remove('show'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});start();
 let deferred;const install=document.querySelector('#install');addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.hidden=false});install.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;install.hidden=true});if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
