@@ -1,60 +1,39 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06152e"><meta name="description" content="Panel interactivo de premios de ¡Allá tú!.">
-<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>¡ALLÁ TÚ! — Panel de premios</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06152e"><meta name="description" content="Juego interactivo de premios por rondas, inspirado en ¡Allá tú!."><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><title>¡ALLÁ TÚ! — El juego</title>
 <style>
-:root{color-scheme:dark;--gold:#ffdc76;--blue:#08a9f5}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:white;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 45%,#1262b2 0,#082957 42%,#020817 85%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background:radial-gradient(circle,#39baff 0 2px,transparent 3px) 0 0/28px 28px}
-header{text-align:center;padding:22px 12px 16px}
-h1{margin:0;color:#ffe08a;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:1000;font-style:italic;letter-spacing:.08em;text-shadow:0 3px #8d3c00,0 0 18px #ff8c25}
-header p{margin:7px 0 0;color:#bdeaff;font-size:.82rem;font-weight:bold;letter-spacing:.18em}
-main{width:min(920px,95%);margin:0 auto 28px;padding:clamp(12px,3vw,28px);border:3px solid #23baff;border-radius:20px;background:linear-gradient(180deg,#07152ef2,#071d48f2);box-shadow:0 0 0 5px #061329,0 0 30px #00aaff88,inset 0 0 35px #0b84df55}
-.board{width:min(700px,100%);margin:auto;padding:13px;border:3px solid #20385c;border-radius:12px;background:linear-gradient(145deg,#030711,#101a2d 50%,#030711);box-shadow:0 0 24px #000,inset 0 0 20px #000}
-h2{text-align:center;color:var(--gold);font-size:clamp(1rem,3vw,1.45rem);letter-spacing:.15em;margin:0 0 12px;text-shadow:0 0 12px #ff8c21}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.column{display:grid;gap:5px}
-.prize{appearance:none;-webkit-appearance:none;width:100%;min-height:39px;margin:0;padding:6px 4px;display:flex;align-items:center;justify-content:center;border:2px solid #ff8585;border-radius:3px;background:linear-gradient(#ff343b,#c90012);color:#fff;font:1000 clamp(.9rem,2.4vw,1.4rem) Arial,sans-serif;text-shadow:0 2px 2px #5c0000;box-shadow:inset 0 2px 5px #ffffff55,0 2px 5px #0009;cursor:pointer;transition:opacity .2s,filter .2s,transform .2s}
-.prize.green{background:linear-gradient(#19df58,#00872b);border-color:#76ff9c;text-shadow:0 2px 2px #00551b}
-.prize.black{background:linear-gradient(#424242,#080808);border-color:#aaa}
-.prize:not(:disabled):hover{filter:brightness(1.18);transform:scale(1.025)}
-.prize:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.prize:disabled{opacity:.18;filter:grayscale(1);text-decoration:line-through;cursor:default;box-shadow:none}
-.info{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
-.pill{padding:9px 16px;border:1px solid #35baff;border-radius:30px;background:#03132c;color:#e4f6ff;font-weight:800;box-shadow:0 0 12px #009dff44}
-.pill strong{color:var(--gold)}
-.message{text-align:center;min-height:30px;margin:14px 0;color:#b8eaff;font-weight:800}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.action{border:2px solid #ffe5a0;border-radius:9px;padding:12px 22px;background:linear-gradient(#ffe78c,#e9a323);color:#271400;font-weight:1000;font-size:1rem;cursor:pointer;box-shadow:0 4px #8b4b08,0 7px 14px #0008}
-.action:active{transform:translateY(2px);box-shadow:0 2px #8b4b08}
-footer{text-align:center;padding:0 12px 22px;color:#91b7db;font-size:.78rem}
-@media(max-width:520px){main{padding:10px}.board{padding:8px}.columns{gap:6px}.prize{min-height:36px;font-size:clamp(.78rem,3.2vw,1rem)}}
-</style>
-</head>
-<body>
-<header><h1>¡ALLÁ TÚ!</h1><p>EL GRAN TABLERO DE PREMIOS</p></header>
-<main>
-<section class="board" aria-label="Tablero de premios">
-<h2>PREMIOS EN JUEGO</h2>
-<div class="columns"><div class="column" id="left"></div><div class="column" id="right"></div></div>
-</section>
-<div class="info"><div class="pill">PREMIOS RESTANTES: <strong id="remaining">22</strong> / 22</div><div class="pill" id="state">PARTIDA NUEVA</div></div>
-<div class="message" id="message" aria-live="polite">Pulsa directamente cualquier importe para eliminarlo del tablero.</div>
-<div class="actions"><button class="action" id="reset" type="button">↻ NUEVA PARTIDA</button></div>
-</main>
-<footer>Pulsa los importes del tablero para ir retirando premios. Puedes reiniciar cuando quieras.</footer>
+:root{color-scheme:dark;--gold:#ffdc76}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 45%,#1262b2,#082957 42%,#020817 85%);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background:radial-gradient(circle,#39baff 0 2px,transparent 3px) 0 0/28px 28px}
+header{text-align:center;padding:20px 10px 15px}h1{margin:0;color:#ffe08a;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:1000;font-style:italic;letter-spacing:.08em;text-shadow:0 3px #8d3c00,0 0 18px #ff8c25}header p{margin:6px;color:#bdeaff;font-size:.8rem;font-weight:bold;letter-spacing:.18em}
+main{width:min(960px,96%);margin:0 auto 25px;padding:clamp(10px,2.5vw,25px);border:3px solid #23baff;border-radius:20px;background:linear-gradient(180deg,#07152ef2,#071d48f2);box-shadow:0 0 0 5px #061329,0 0 30px #00aaff88,inset 0 0 35px #0b84df55}
+.info{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 15px}.pill{padding:8px 13px;border:1px solid #35baff;border-radius:30px;background:#03132c;color:#e4f6ff;font-size:.9rem;font-weight:800}.pill strong{color:var(--gold)}
+.progress{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 16px}.round{padding:6px 10px;border:1px solid #527ba5;border-radius:7px;background:#0b2445;color:#a8c6e4;font-size:.78rem;font-weight:bold}.round.active{background:#ffcb54;color:#271400;border-color:#fff0a8}.round.done{opacity:.38;text-decoration:line-through}
+.board{width:min(720px,100%);margin:auto;padding:12px;border:3px solid #20385c;border-radius:12px;background:linear-gradient(145deg,#030711,#101a2d 50%,#030711);box-shadow:0 0 24px #000,inset 0 0 20px #000}h2{text-align:center;color:var(--gold);font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.14em;margin:0 0 11px;text-shadow:0 0 12px #ff8c21}.columns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.column{display:grid;gap:5px}
+.prize{appearance:none;width:100%;min-height:38px;padding:6px 4px;display:flex;align-items:center;justify-content:center;border:2px solid #ff8585;border-radius:3px;background:linear-gradient(#ff343b,#c90012);color:#fff;font:1000 clamp(.85rem,2.4vw,1.35rem) Arial;text-shadow:0 2px 2px #5c0000;box-shadow:inset 0 2px 5px #ffffff55,0 2px 5px #0009;cursor:pointer;transition:opacity .2s,filter .2s,transform .2s}.prize.green{background:linear-gradient(#19df58,#00872b);border-color:#76ff9c;text-shadow:0 2px 2px #00551b}.prize.black{background:linear-gradient(#424242,#080808);border-color:#aaa}.prize:not(:disabled):hover{filter:brightness(1.18);transform:scale(1.025)}.prize:disabled{opacity:.17;filter:grayscale(1);text-decoration:line-through;cursor:default;box-shadow:none}
+.message{text-align:center;min-height:30px;margin:14px 0;color:#b8eaff;font-weight:800}.actions{display:flex;justify-content:center;gap:10px}.action{border:2px solid #ffe5a0;border-radius:9px;padding:11px 20px;background:linear-gradient(#ffe78c,#e9a323);color:#271400;font-weight:1000;font-size:.95rem;cursor:pointer;box-shadow:0 4px #8b4b08,0 7px 14px #0008}
+.overlay{display:none;position:fixed;inset:0;z-index:5;place-items:center;padding:18px;background:#000c}.overlay.show{display:grid}.dialog{width:min(440px,100%);padding:25px 20px;text-align:center;border:3px solid #ffe08b;border-radius:18px;background:radial-gradient(ellipse at top,#174c88,#06132c 70%);box-shadow:0 0 35px #00aaff77}.dialog small{color:#aeeaff;letter-spacing:.16em;font-weight:900}.dialog h2{font-size:1.2rem;margin:10px 0}.offer{font-size:clamp(2.6rem,9vw,4.3rem);font-weight:1000;color:#ffdf80;text-shadow:0 0 18px #ff9a25;margin:12px 0}.dialog p{color:#d8eaff;line-height:1.45}.dialog-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.deal{background:linear-gradient(#ffe78c,#e9a323);color:#271400}.nodeal{background:linear-gradient(#22baff,#0754b7);color:white;border-color:#9be8ff}
+footer{text-align:center;color:#91b7db;font-size:.78rem;padding:0 12px 22px}@media(max-width:520px){main{padding:9px}.board{padding:8px}.columns{gap:6px}.prize{min-height:35px;font-size:clamp(.75rem,3vw,1rem)}}
+</style></head><body>
+<header><h1>¡ALLÁ TÚ!</h1><p>EL GRAN JUEGO DE LOS PREMIOS</p></header>
+<main><div class="info"><div class="pill">PREMIOS EN EL TABLERO: <strong id="remaining">22</strong></div><div class="pill" id="roundLabel">RONDA 1 · ABRE 5 PREMIOS</div></div><div class="progress" id="progress"></div>
+<section class="board"><h2>ELIGE LOS IMPORTES QUE QUIERES ABRIR</h2><div class="columns"><div class="column" id="left"></div><div class="column" id="right"></div></div></section>
+<div class="message" id="message" aria-live="polite">Pulsa directamente cinco importes para abrir la primera ronda.</div><div class="actions"><button class="action" id="reset" type="button">↻ NUEVA PARTIDA</button></div></main>
+<footer>Las ofertas son estimaciones ficticias para recrear la dinámica del concurso.</footer>
+<div class="overlay" id="offerModal" role="dialog" aria-modal="true"><div class="dialog"><small>📞 EL BANCO TE HACE UNA OFERTA</small><h2 id="offerTitle">¿ACEPTAS?</h2><div class="offer" id="offerAmount">0 €</div><p id="offerDescription">Puedes aceptar la oferta o seguir jugando.</p><div class="dialog-buttons"><button class="action deal" id="accept">ACEPTAR OFERTA</button><button class="action nodeal" id="reject">¡NO HAY TRATO!</button></div></div></div>
+<div class="overlay" id="finalModal" role="dialog" aria-modal="true"><div class="dialog"><small>FINAL DE LA PARTIDA</small><h2 id="finalTitle">¡TU PREMIO!</h2><div class="offer" id="finalAmount">—</div><p id="finalDescription"></p><div class="dialog-buttons"><button class="action deal" id="finalReset">JUGAR OTRA VEZ</button></div></div></div>
 <script>
 const leftValues=['0,10 €','0,50 €','1 €','5 €','10 €','20 €','50 €','100 €','250 €','500 €','750 €'];
 const rightValues=['CAJA NEGRA','2.500 €','5.000 €','7.500 €','10.000 €','12.500 €','15.000 €','25.000 €','50.000 €','75.000 €','100.000 €'];
-const left=document.querySelector('#left'),right=document.querySelector('#right');
-const remaining=document.querySelector('#remaining'),state=document.querySelector('#state'),message=document.querySelector('#message');
-let removed=0;
-function makePrize(value,isGreen){const button=document.createElement('button');button.type='button';button.className='prize'+(isGreen?' green':'')+(value==='CAJA NEGRA'?' black':'');button.textContent=value;button.setAttribute('aria-label','Quitar '+value+' del tablero');button.addEventListener('click',()=>{if(button.disabled)return;button.disabled=true;removed++;remaining.textContent=String(22-removed);state.textContent=removed===22?'TABLERO COMPLETO':'PREMIO RETIRADO';message.textContent=value==='CAJA NEGRA'?'¡La CAJA NEGRA ha salido del tablero!':'¡'+value+' ha salido del tablero!';if(removed===22)message.textContent+=' Pulsa NUEVA PARTIDA para volver a jugar.'});return button}
-function startGame(){removed=0;left.replaceChildren(...leftValues.map(v=>makePrize(v,false)));right.replaceChildren(...rightValues.map(v=>makePrize(v,true)));remaining.textContent='22';state.textContent='PARTIDA NUEVA';message.textContent='Pulsa directamente cualquier importe para eliminarlo del tablero.'}
-document.querySelector('#reset').addEventListener('click',startGame);startGame();
-</script>
-</body></html>
+const values=[...leftValues,...rightValues],rounds=[5,4,3,3,2,2,1];
+const left=document.querySelector('#left'),right=document.querySelector('#right'),remaining=document.querySelector('#remaining'),roundLabel=document.querySelector('#roundLabel'),message=document.querySelector('#message'),progress=document.querySelector('#progress'),offerModal=document.querySelector('#offerModal'),finalModal=document.querySelector('#finalModal');
+let opened=0,roundIndex=0,buttons=[],pendingOffer=0,finished=false;
+function euroValue(v){if(v==='CAJA NEGRA')return 0;return Number(v.replace(/[ €.]/g,'').replace(',','.'))}
+function money(n){return n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €'}
+function updateProgress(){progress.replaceChildren();rounds.forEach((q,i)=>{const s=document.createElement('span');s.className='round'+(i<roundIndex?' done':i===roundIndex?' active':'');s.textContent='RONDA '+(i+1)+': '+q;progress.append(s)})}
+function makePrize(v,green){const b=document.createElement('button');b.type='button';b.className='prize'+(green?' green':'')+(v==='CAJA NEGRA'?' black':'');b.textContent=v;b.addEventListener('click',()=>openPrize(b,v));buttons.push(b);return b}
+function startGame(){opened=0;roundIndex=0;finished=false;buttons=[];left.replaceChildren(...leftValues.map(v=>makePrize(v,false)));right.replaceChildren(...rightValues.map(v=>makePrize(v,true)));remaining.textContent='22';roundLabel.textContent='RONDA 1 · ABRE 5 PREMIOS';message.textContent='Pulsa directamente cinco importes para abrir la primera ronda.';offerModal.classList.remove('show');finalModal.classList.remove('show');updateProgress()}
+function openPrize(button,value){if(finished||button.disabled||offerModal.classList.contains('show')||finalModal.classList.contains('show'))return;button.disabled=true;opened++;remaining.textContent=String(22-opened);const quota=rounds[roundIndex];const countThisRound=rounds.slice(0,roundIndex).reduce((a,b)=>a+b,0);const inRound=opened-countThisRound;message.textContent='¡'+value+' fuera! Te quedan '+(quota-inRound)+' por abrir en esta ronda.';if(inRound>=quota){message.textContent='¡Ronda '+(roundIndex+1)+' completada! El banco está calculando su oferta…';setTimeout(showOffer,450)}}
+function calculateOffer(){const remainingValues=buttons.filter(b=>!b.disabled).map(b=>euroValue(b.textContent));const avg=remainingValues.reduce((a,b)=>a+b,0)/Math.max(1,remainingValues.length);const progressRatio=(roundIndex+1)/rounds.length;const factor=.58+progressRatio*.28+(Math.random()*.08-.04);return Math.max(1,Math.round(avg*factor/100)*100)}
+function showOffer(){if(finished)return;pendingOffer=calculateOffer();document.querySelector('#offerTitle').textContent='OFERTA TRAS LA RONDA '+(roundIndex+1);document.querySelector('#offerAmount').textContent=money(pendingOffer);document.querySelector('#offerDescription').textContent='Quedan '+(22-opened)+' premios en el tablero. ¿Te plantas con esta cantidad o continúas?';offerModal.classList.add('show')}
+function acceptOffer(){finished=true;offerModal.classList.remove('show');document.querySelector('#finalTitle').textContent='¡TRATO HECHO!';document.querySelector('#finalAmount').textContent=money(pendingOffer);document.querySelector('#finalDescription').textContent='Has aceptado la oferta del banco. ¡Enhorabuena!';finalModal.classList.add('show');message.textContent='Partida terminada: oferta aceptada.'}
+function rejectOffer(){offerModal.classList.remove('show');roundIndex++;if(roundIndex>=rounds.length){finished=true;const leftButtons=buttons.filter(b=>!b.disabled);message.textContent='¡Última ronda completada! Quedan dos premios. Pulsa uno de los dos importes para elegir tu premio final.';roundLabel.textContent='RONDA FINAL · ELIGE ENTRE LOS 2 PREMIOS';leftButtons.forEach(b=>b.disabled=false);leftButtons.forEach(b=>b.addEventListener('click',()=>{if(!finished||finalModal.classList.contains('show'))return;leftButtons.forEach(x=>x.disabled=true);document.querySelector('#finalTitle').textContent='¡ESTE ES TU PREMIO!';document.querySelector('#finalAmount').textContent=b.textContent;document.querySelector('#finalDescription').textContent='Has terminado la partida con este premio.';finalModal.classList.add('show');message.textContent='¡Partida finalizada!'} ,{once:true}));return}roundLabel.textContent='RONDA '+(roundIndex+1)+' · ABRE '+rounds[roundIndex]+' PREMIOS';message.textContent='¡No hay trato! Abre '+rounds[roundIndex]+' importes más.';updateProgress()}
+document.querySelector('#accept').addEventListener('click',acceptOffer);document.querySelector('#reject').addEventListener('click',rejectOffer);document.querySelector('#reset').addEventListener('click',startGame);document.querySelector('#finalReset').addEventListener('click',startGame);startGame();
+</script></body></html>
