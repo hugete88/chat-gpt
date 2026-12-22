@@ -2,59 +2,59 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06152e"><meta name="description" content="Panel de cajas inspirado en el plató de ¡Allá tú!.">
+<meta name="theme-color" content="#06152e"><meta name="description" content="Panel interactivo de premios de ¡Allá tú!.">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>¡ALLÁ TÚ! · El panel</title>
+<title>¡ALLÁ TÚ! — Panel de premios</title>
 <style>
-:root{color-scheme:dark;--blue:#078be5;--deep:#06152e;--gold:#ffbd42;--red:#ed171e;--green:#00a83b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 65%,#1257a9 0,#08275b 36%,#020817 78%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background:radial-gradient(circle,#26a9ff 0 2px,transparent 3px) 0 0/30px 30px,linear-gradient(90deg,transparent 0 8%,#08aaff22 8.2% 8.5%,transparent 8.7% 91%,#08aaff22 91.2% 91.5%,transparent 91.7%)}
-header{text-align:center;padding:22px 12px 12px;position:relative}h1{font-size:clamp(2rem,5vw,4rem);font-weight:1000;font-style:italic;letter-spacing:.08em;margin:0;color:#ffdc76;text-shadow:0 3px 0 #9c3d00,0 0 16px #ff8c25,2px 3px #fff}.subtitle{margin:7px 0 0;color:#bceaff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-.stage{width:min(1120px,96%);margin:0 auto 30px;position:relative;padding:clamp(14px,3vw,30px);border:3px solid #21baff;border-radius:20px;background:linear-gradient(180deg,#07152eea,#071c47eF 70%,#09122b);box-shadow:0 0 0 5px #07122c,0 0 26px #00aaff99,inset 0 0 35px #0b84df55}
-.stage:before,.stage:after{content:"";position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(180deg,#00d4ff,#1345ff,#ff9b25);box-shadow:0 0 18px #00bfff;opacity:.85}.stage:before{left:0}.stage:after{right:0}
-.board-wrap{width:min(700px,100%);margin:0 auto 26px;padding:12px;background:linear-gradient(145deg,#030711,#101a2d 50%,#030711);border:3px solid #172e54;box-shadow:0 0 25px #000,inset 0 0 20px #000;border-radius:12px;position:relative}
-.board-title{text-align:center;font-size:clamp(1rem,3vw,1.5rem);font-weight:1000;letter-spacing:.15em;color:#ffe08b;margin:0 0 10px;text-shadow:0 0 12px #ff8c21}
-.prize-board{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prize-column{display:grid;gap:5px}
-.prize{min-height:35px;display:flex;align-items:center;justify-content:center;padding:6px 5px;font-weight:1000;font-size:clamp(.85rem,2.4vw,1.35rem);letter-spacing:.01em;border:2px solid #ff8585;border-radius:3px;background:linear-gradient(180deg,#ff3138,#c90012);box-shadow:inset 0 2px 5px #fff5,0 2px 5px #0009;text-shadow:0 2px 2px #5c0000;transition:.2s}
-.prize.green{background:linear-gradient(180deg,#19df58,#00872b);border-color:#76ff9c;text-shadow:0 2px 2px #00551b}
-.prize.black{background:linear-gradient(180deg,#343434,#090909);border-color:#aaa;color:#fff}
-.prize.out{opacity:.17;filter:grayscale(1);text-decoration:line-through;transform:scale(.97)}
-.game-info{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 16px;text-align:center;color:#d9efff;font-weight:800}.counter{background:#03132c;border:1px solid #31baff;border-radius:30px;padding:8px 15px;box-shadow:0 0 12px #009dff55}.counter strong{color:#ffdc76}
-.case-area{border-top:2px solid #16aaff;border-bottom:2px solid #16aaff;padding:18px 4px 12px;background:linear-gradient(180deg,#0b2b5b99,#06132caa)}
-.case-heading{text-align:center;color:#ffdc76;font-weight:1000;letter-spacing:.18em;margin:0 0 14px;text-transform:uppercase;text-shadow:0 0 12px #ff9a24}
-.cases{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px}
-.case{min-width:0;aspect-ratio:1.15;border:2px solid #ffe6a0;border-radius:8px;background:linear-gradient(145deg,#fff1a7 0%,#ffb52e 42%,#9a4c08 100%);color:#311700;font-size:clamp(.85rem,2vw,1.3rem);font-weight:1000;text-shadow:0 1px #fff;box-shadow:inset 0 3px 5px #fff9,inset 0 -6px 9px #70350088,0 4px 8px #000b;cursor:pointer;transition:transform .15s,filter .15s}
-.case:hover{transform:translateY(-3px);filter:brightness(1.15)}.case:active{transform:translateY(1px)}.case.gone{visibility:hidden;pointer-events:none}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px}.action{border:2px solid #ffe5a0;border-radius:9px;padding:11px 20px;font-size:1rem;font-weight:1000;cursor:pointer;color:#271400;background:linear-gradient(#ffe78c,#e9a323);box-shadow:0 4px 0 #8b4b08,0 7px 14px #0008}.action.secondary{background:linear-gradient(#25baff,#0754b7);border-color:#9be8ff;color:white;box-shadow:0 4px 0 #032c65,0 7px 14px #0008}
-.message{min-height:30px;text-align:center;margin:15px 0 0;color:#aeeaff;font-weight:800;font-size:1.05rem}
-.modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:#000c;padding:20px}.modal.show{display:grid}.dialog{width:min(440px,100%);text-align:center;padding:28px 20px;border:3px solid #ffe08b;border-radius:18px;background:radial-gradient(ellipse at top,#174c88,#06132c 70%);box-shadow:0 0 35px #00aaff77}.dialog small{color:#aeeaff;letter-spacing:.15em;font-weight:900}.dialog h2{font-size:clamp(2.2rem,8vw,4rem);margin:14px 0;color:#ffdf80;text-shadow:0 0 18px #ff9a25}.dialog p{color:#d8eaff}.dialog .action{margin-top:12px}
-footer{text-align:center;color:#8fb4d8;font-size:.78rem;padding:10px 12px 24px}
-@media(max-width:700px){.cases{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.case{aspect-ratio:1.3}.stage{padding:12px}.board-wrap{padding:8px}.prize{min-height:32px}}
-@media(max-width:390px){.cases{grid-template-columns:repeat(4,minmax(0,1fr))}.prize{font-size:.82rem}}
-</style></head>
+:root{color-scheme:dark;--gold:#ffdc76;--blue:#08a9f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:white;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 45%,#1262b2 0,#082957 42%,#020817 85%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background:radial-gradient(circle,#39baff 0 2px,transparent 3px) 0 0/28px 28px}
+header{text-align:center;padding:22px 12px 16px}
+h1{margin:0;color:#ffe08a;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:1000;font-style:italic;letter-spacing:.08em;text-shadow:0 3px #8d3c00,0 0 18px #ff8c25}
+header p{margin:7px 0 0;color:#bdeaff;font-size:.82rem;font-weight:bold;letter-spacing:.18em}
+main{width:min(920px,95%);margin:0 auto 28px;padding:clamp(12px,3vw,28px);border:3px solid #23baff;border-radius:20px;background:linear-gradient(180deg,#07152ef2,#071d48f2);box-shadow:0 0 0 5px #061329,0 0 30px #00aaff88,inset 0 0 35px #0b84df55}
+.board{width:min(700px,100%);margin:auto;padding:13px;border:3px solid #20385c;border-radius:12px;background:linear-gradient(145deg,#030711,#101a2d 50%,#030711);box-shadow:0 0 24px #000,inset 0 0 20px #000}
+h2{text-align:center;color:var(--gold);font-size:clamp(1rem,3vw,1.45rem);letter-spacing:.15em;margin:0 0 12px;text-shadow:0 0 12px #ff8c21}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.column{display:grid;gap:5px}
+.prize{appearance:none;-webkit-appearance:none;width:100%;min-height:39px;margin:0;padding:6px 4px;display:flex;align-items:center;justify-content:center;border:2px solid #ff8585;border-radius:3px;background:linear-gradient(#ff343b,#c90012);color:#fff;font:1000 clamp(.9rem,2.4vw,1.4rem) Arial,sans-serif;text-shadow:0 2px 2px #5c0000;box-shadow:inset 0 2px 5px #ffffff55,0 2px 5px #0009;cursor:pointer;transition:opacity .2s,filter .2s,transform .2s}
+.prize.green{background:linear-gradient(#19df58,#00872b);border-color:#76ff9c;text-shadow:0 2px 2px #00551b}
+.prize.black{background:linear-gradient(#424242,#080808);border-color:#aaa}
+.prize:not(:disabled):hover{filter:brightness(1.18);transform:scale(1.025)}
+.prize:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.prize:disabled{opacity:.18;filter:grayscale(1);text-decoration:line-through;cursor:default;box-shadow:none}
+.info{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.pill{padding:9px 16px;border:1px solid #35baff;border-radius:30px;background:#03132c;color:#e4f6ff;font-weight:800;box-shadow:0 0 12px #009dff44}
+.pill strong{color:var(--gold)}
+.message{text-align:center;min-height:30px;margin:14px 0;color:#b8eaff;font-weight:800}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.action{border:2px solid #ffe5a0;border-radius:9px;padding:12px 22px;background:linear-gradient(#ffe78c,#e9a323);color:#271400;font-weight:1000;font-size:1rem;cursor:pointer;box-shadow:0 4px #8b4b08,0 7px 14px #0008}
+.action:active{transform:translateY(2px);box-shadow:0 2px #8b4b08}
+footer{text-align:center;padding:0 12px 22px;color:#91b7db;font-size:.78rem}
+@media(max-width:520px){main{padding:10px}.board{padding:8px}.columns{gap:6px}.prize{min-height:36px;font-size:clamp(.78rem,3.2vw,1rem)}}
+</style>
+</head>
 <body>
-<header><h1>¡ALLÁ TÚ!</h1><p class="subtitle">El gran panel · ¿Qué caja eliges?</p></header>
-<main class="stage">
-  <div class="board-wrap"><h2 class="board-title">TABLERO DE PREMIOS</h2><div class="prize-board">
-    <div class="prize-column" id="left"></div><div class="prize-column" id="right"></div>
-  </div></div>
-  <div class="game-info"><span class="counter">PREMIOS DISPONIBLES: <strong id="remaining">22</strong>/22</span><span class="counter" id="status">PARTIDA NUEVA</span></div>
-  <p class="case-heading">PULSA DIRECTAMENTE SOBRE EL IMPORTE PARA RETIRARLO</p>
-  <div class="message" id="message" aria-live="polite">¡Mucha suerte! Pulsa cualquiera de los premios.</div>
-  <div class="actions"><button class="action" id="reset">↻ NUEVA PARTIDA</button><button class="action secondary" id="install" hidden>＋ INSTALAR APP</button></div>
+<header><h1>¡ALLÁ TÚ!</h1><p>EL GRAN TABLERO DE PREMIOS</p></header>
+<main>
+<section class="board" aria-label="Tablero de premios">
+<h2>PREMIOS EN JUEGO</h2>
+<div class="columns"><div class="column" id="left"></div><div class="column" id="right"></div></div>
+</section>
+<div class="info"><div class="pill">PREMIOS RESTANTES: <strong id="remaining">22</strong> / 22</div><div class="pill" id="state">PARTIDA NUEVA</div></div>
+<div class="message" id="message" aria-live="polite">Pulsa directamente cualquier importe para eliminarlo del tablero.</div>
+<div class="actions"><button class="action" id="reset" type="button">↻ NUEVA PARTIDA</button></div>
 </main>
-<footer>Panel interactivo inspirado en la estética del concurso televisivo. Juego local para practicar.</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalValue"><div class="dialog"><small>HAS ABIERTO LA CAJA</small><h2 id="modalValue">—</h2><p id="modalText">El premio ha salido del tablero.</p><button class="action" id="close">CONTINUAR</button></div></div>
+<footer>Pulsa los importes del tablero para ir retirando premios. Puedes reiniciar cuando quieras.</footer>
 <script>
 const leftValues=['0,10 €','0,50 €','1 €','5 €','10 €','20 €','50 €','100 €','250 €','500 €','750 €'];
 const rightValues=['CAJA NEGRA','2.500 €','5.000 €','7.500 €','10.000 €','12.500 €','15.000 €','25.000 €','50.000 €','75.000 €','100.000 €'];
-const allValues=[...leftValues,...rightValues],left=document.querySelector('#left'),right=document.querySelector('#right'),cases=document.querySelector('#cases'),remaining=document.querySelector('#remaining'),status=document.querySelector('#status'),message=document.querySelector('#message'),modal=document.querySelector('#modal');let opened=0;
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function buildBoard(){left.replaceChildren();right.replaceChildren();leftValues.forEach((v,i)=>addPrize(left,v,i,false));rightValues.forEach((v,i)=>addPrize(right,v,i+leftValues.length,true))}
-function addPrize(parent,value,index,isRight){const el=document.createElement('button');el.type='button';el.className='prize'+(isRight?' green':'')+(value==='CAJA NEGRA'?' black':'');el.textContent=value;el.dataset.index=index;el.setAttribute('aria-label','Retirar premio '+value);el.addEventListener('click',()=>removePrize(el,value));parent.append(el)}
-function removePrize(el,value){if(el.classList.contains('out'))return;el.classList.add('out');el.disabled=true;opened++;remaining.textContent=22-opened;status.textContent=opened===22?'TABLERO COMPLETO':'PREMIO RETIRADO';message.textContent=value==='CAJA NEGRA'?'¡Has retirado la CAJA NEGRA!':'¡'+value+' eliminado del tablero!';}
-function start(){opened=0;buildBoard();remaining.textContent='22';status.textContent='PARTIDA NUEVA';message.textContent='¡Mucha suerte! Pulsa cualquiera de los premios.';modal.classList.remove('show')}
-document.querySelector('#reset').addEventListener('click',start);document.querySelector('#close').addEventListener('click',()=>modal.classList.remove('show'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});start();
-let deferred;const install=document.querySelector('#install');addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.hidden=false});install.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;install.hidden=true});if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const left=document.querySelector('#left'),right=document.querySelector('#right');
+const remaining=document.querySelector('#remaining'),state=document.querySelector('#state'),message=document.querySelector('#message');
+let removed=0;
+function makePrize(value,isGreen){const button=document.createElement('button');button.type='button';button.className='prize'+(isGreen?' green':'')+(value==='CAJA NEGRA'?' black':'');button.textContent=value;button.setAttribute('aria-label','Quitar '+value+' del tablero');button.addEventListener('click',()=>{if(button.disabled)return;button.disabled=true;removed++;remaining.textContent=String(22-removed);state.textContent=removed===22?'TABLERO COMPLETO':'PREMIO RETIRADO';message.textContent=value==='CAJA NEGRA'?'¡La CAJA NEGRA ha salido del tablero!':'¡'+value+' ha salido del tablero!';if(removed===22)message.textContent+=' Pulsa NUEVA PARTIDA para volver a jugar.'});return button}
+function startGame(){removed=0;left.replaceChildren(...leftValues.map(v=>makePrize(v,false)));right.replaceChildren(...rightValues.map(v=>makePrize(v,true)));remaining.textContent='22';state.textContent='PARTIDA NUEVA';message.textContent='Pulsa directamente cualquier importe para eliminarlo del tablero.'}
+document.querySelector('#reset').addEventListener('click',startGame);startGame();
+</script>
+</body></html>
